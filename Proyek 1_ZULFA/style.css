@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background-color: #ffffff;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header & Navigasi */
+.site-header {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+}
+
+.header-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nav-list a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-list a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Bagian Section */
+.section {
+  padding: 48px 0;
+}
+
+.section-alt {
+  background-color: #f3f4f6;
+}
+
+h1, h2 {
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.lead {
+  color: #4b5563;
+  margin-bottom: 24px;
+}
+
+/* Grid Profil */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+/* Grid Katalog */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-thumb {
+  background-color: #e5e7eb;
+  color: #374151;
+  text-align: center;
+  padding: 32px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.price {
+  font-weight: bold;
+  color: #0f766e;
+  margin-top: auto;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #111827;
+  color: #e5e7eb;
+  padding: 32px 0;
+}
+
+.site-footer h2 {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.footer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
