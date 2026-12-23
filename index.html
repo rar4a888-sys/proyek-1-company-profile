@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara Karya — Profil & Katalog</title>
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= SPLASH SCREEN (PEMBUKAAN) ================= -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-card">
+      <div class="logo-box logo-lg">NK</div>
+      <h1 class="splash-title">Nusantara Karya</h1>
+      <p class="splash-subtitle">Profil & Katalog Layanan Terpadu</p>
+      <div class="progress-track">
+        <div class="progress-bar" id="splashProgress"></div>
+      </div>
+      <button id="btnStartApp" class="btn btn-primary btn-full">
+        Mulai Sekarang →
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN LOGIN ================= -->
+  <div id="loginScreen" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-box">NK</div>
+        <h2>Masuk ke Aplikasi</h2>
+        <p>Gunakan akun demo untuk mencoba fitur katalog dan keranjang.</p>
+      </div>
+
+      <form id="loginForm" class="form-stack">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Masukkan username (contoh: zulfa)"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Masukkan password (contoh: 123456)"
+              required
+            />
+            <button type="button" id="togglePassword" class="btn-icon-text">
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+        <button type="button" id="btnAutoFill" class="btn btn-outline btn-full">
+          Isi Akun Demo Otomatis (zulfa / 123456)
+        </button>
+      </form>
+      <p id="loginError" class="error-text"></p>
+    </div>
+  </div>
+
+  <!-- ================= APLIKASI UTAMA ================= -->
+  <div id="mainApp" class="hidden">
+    <!-- Header & Navigasi -->
+    <header class="site-header">
+      <div class="container header-wrap">
+        <div class="brand-wrap">
+          <div class="logo-box logo-sm">NK</div>
+          <span class="brand">Nusantara Karya</span>
+        </div>
+
+        <nav aria-label="Navigasi Utama">
+          <ul class="nav-list">
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button id="btnOpenCart" class="btn-cart" title="Lihat Keranjang">
+            🛒 <span id="cartCount" class="cart-badge">0</span>
+          </button>
+          <span id="userGreeting" class="user-pill">Halo, User</span>
+          <button id="btnLogout" class="btn-logout">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Bagian Profil -->
+      <section id="profil" class="section">
+        <div class="container">
+          <span class="section-tag">Profil Instansi</span>
+          <h1>Profil Singkat Instansi</h1>
+          <p class="lead">
+            Penyedia layanan dan produk pilihan dengan proses rapi, komunikasi jelas, serta dukungan yang mudah diakses.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <h2>Tentang Kami</h2>
+              <p>
+                Nusantara Karya hadir untuk membantu pelanggan mendapatkan produk dan layanan sesuai kebutuhan sehari-hari maupun usaha secara praktis dan terpercaya.
+              </p>
+            </div>
+            <div class="info-card">
+              <h2>Keunggulan Layanan</h2>
+              <p>
+                Kami mengutamakan kualitas barang, informasi yang transparan, pelayanan responsif, dan penyesuaian kebutuhan sesuai pesanan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian Katalog -->
+      <section id="katalog" class="section section-alt">
+        <div class="container">
+          <span class="section-tag">Daftar Layanan</span>
+          <h2>Katalog Produk / Layanan</h2>
+          <p class="lead">
+            Contoh daftar item katalog sementara—sesuaikan nama, deskripsi, dan harga dengan informasi tempat PKL.
+          </p>
+
+          <!-- Search & Filter -->
+          <div class="toolbar">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari layanan atau paket..."
+            />
+            <div class="filter-group" id="filterGroup">
+              <button class="filter-btn active" data-category="Semua">Semua</button>
+              <button class="filter-btn" data-category="Layanan Dasar">Layanan Dasar</button>
+              <button class="filter-btn" data-category="Langganan">Langganan</button>
+              <button class="filter-btn" data-category="Kustom">Kustom</button>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Katalog (diisi otomatis dari JavaScript) -->
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- Bagian Form Kontak -->
+      <section id="kontak" class="section">
+        <div class="container">
+          <span class="section-tag">Hubungi Kami</span>
+          <h2>Kirim Pesan atau Pertanyaan</h2>
+          <p class="lead">
+            Ada pertanyaan seputar paket layanan atau permintaan kustom? Kirim pesan melalui formulir di bawah ini.
+          </p>
+
+          <form id="contactForm" class="contact-card">
+            <div class="contact-grid">
+              <div class="form-group">
+                <label for="contactName">Nama Lengkap</label>
+                <input type="text" id="contactName" placeholder="Nama kamu" required />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email / WhatsApp</label>
+                <input type="text" id="contactEmail" placeholder="contoh@email.com / 0812..." required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Pesan</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tulis kebutuhan atau pertanyaanmu..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div>
+          <h2>Kontak & Lokasi</h2>
+          <p>Alamat/Kota: Bangkalan, Jawa Timur (contoh)</p>
+          <p>Kontak: halo@contoh-instansi.id | 0812-0000-0000</p>
+        </div>
+        <p class="copyright">
+          Proyek Latihan Persiapan PKL — Zulfa (Kelompok 2)
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL DETAIL PRODUK ================= -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button id="btnCloseModal" class="modal-close" aria-label="Tutup">&times;</button>
+      <img id="modalImg" src="" alt="" class="modal-img" />
+      <div class="modal-body">
+        <span id="modalCategory" class="badge"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p id="modalPrice" class="price modal-price"></p>
+        <button id="modalAddCart" class="btn btn-primary btn-full">
+          + Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DRAWER KERANJANG BELANJA ================= -->
+  <div id="cartOverlay" class="drawer-overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="drawer-header">
+      <h3>Keranjang Layanan</h3>
+      <button id="btnCloseCart" class="modal-close">&times;</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total Estimasi</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button id="btnCheckout" class="btn btn-primary btn-full">
+        Checkout Sekarang
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= NOTIFIKASI TOAST ================= -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
